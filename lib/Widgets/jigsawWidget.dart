@@ -34,7 +34,7 @@ class JigsawWidgetState extends State<JigsawWidget> {
   List<List<BlockClass>> images = <List<BlockClass>>[];
   ValueNotifier<List<BlockClass>> blocksNotifier =
       ValueNotifier<List<BlockClass>>(<BlockClass>[]);
-  late CarouselController _carouselController;
+  late CarouselSliderController _carouselController;
 
   //to save current touchdown offset & current index puzzle
   Offset _pos = Offset.zero;
@@ -112,8 +112,14 @@ class JigsawWidgetState extends State<JigsawWidget> {
             (jigsawPosSide.bottom == 1 ? minSize : 0);
 
         //crop image for each block
-        ui.Image temp = ui.copyCrop(fullImage, xAxis.round(), yAxis.round(),
-            widthPerBlockTemp.round(), heightPerBlockTemp.round());
+        // ✅ Versión nueva (parámetros nombrados)
+        ui.Image temp = ui.copyCrop(
+          fullImage,
+          x: xAxis.round(),
+          y: yAxis.round(),
+          width: widthPerBlockTemp.round(),
+          height: heightPerBlockTemp.round(),
+        );
 
         // offset for each block show on center stage later
         Offset offset = Offset(size.width / 2 - widthPerBlockTemp / 2,
@@ -153,7 +159,7 @@ class JigsawWidgetState extends State<JigsawWidget> {
   @override
   void initState() {
     _index = 0;
-    _carouselController = CarouselController();
+    _carouselController = CarouselSliderController();
     super.initState();
   }
 
@@ -184,7 +190,9 @@ class JigsawWidgetState extends State<JigsawWidget> {
                     if (_index == null) {
                       //carousel for change index
                       _carouselController.nextPage(
-                          duration: const Duration(microseconds: 600));
+                        duration: const Duration(milliseconds: 600),
+                        curve: Curves.easeInOut,
+                      );
                       setState(() {
                         // _index = 0;
                       });
